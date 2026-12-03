@@ -1,0 +1,23 @@
+[project]
+name = "web-scrapping-fp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "ipykernel>=7.4.0",
+    "pandas>=3.1.2",
+    "pymongo>=4.20.2",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "selenium>=4.54.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include=["src*"]
