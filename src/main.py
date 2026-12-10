@@ -11,4 +11,4 @@ def _getSettings() -> None:
 
 if __name__ == "__main__":
     _getSettings()
-    _logger.info('\n')
+    print('\n')
