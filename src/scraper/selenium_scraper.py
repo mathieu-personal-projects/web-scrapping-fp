@@ -1,11 +1,11 @@
 import json
+import os
 import requests
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-
 from src.config import settings
 from src.core.logger import getLogger
 from src.core.rabbitmq import RabbitMQ
@@ -52,6 +52,9 @@ def _build_driver() -> webdriver.Chrome:
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
+    chromium_path = os.environ.get("CHROME_BIN", "/usr/bin/chromium")
+    if os.path.exists(chromium_path):
+        options.binary_location = chromium_path
     return webdriver.Chrome(options=options)
 
 

@@ -6,10 +6,12 @@ services:
       - "27017:27017"
     volumes:
       - mongodb_data:/data/db
-
-  scrapper:
-    build: .
-    container_name: websfp-scrapper
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   rabbitmq:
     image: rabbitmq:4-management
@@ -20,6 +22,24 @@ services:
       - "15672:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  scrapper:
+    build: .
+    container_name: websfp-scrapper
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      MONGO_URI: mongodb://mongodb:27017
 
 volumes:
   mongodb_data:
