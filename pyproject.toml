@@ -1,7 +1,7 @@
 [project]
 name = "web-scrapping-fp"
 version = "0.1.0"
-description = "Add your description here"
+description = "ESILV web scrapping final project"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
