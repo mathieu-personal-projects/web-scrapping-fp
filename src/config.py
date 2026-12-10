@@ -14,6 +14,13 @@ class Settings:
     DELAY_SECONDS: int = 3
     MAX_PAGES: int = 2
 
+    LISTING_PATH: str = "/Particuliers/Tous-nos-placements/"
+    PRODUCT_SHEET_PATH: str = "/Particuliers/product/view/{isin}"
+
+    FDR_LOCALE: str = "fr-FR"
+    FDR_COUNTRY: str = "FRA"
+    FDR_PAGE_SIZE: int = 20
+
     SELENIUM_HEADLESS: bool = True
     SELENIUM_WINDOW_WIDTH: int = 1920
     SELENIUM_WINDOW_HEIGHT: int = 1080
