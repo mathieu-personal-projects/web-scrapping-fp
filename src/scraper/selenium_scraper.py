@@ -1,14 +1,12 @@
 import json
-import os
 import requests
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.config import settings
 from src.core.logger import getLogger
 from src.core.rabbitmq import RabbitMQ
+from src.scraper.browser import build_driver
 
 
 _logger = getLogger("scraper")
@@ -39,23 +37,6 @@ _SEGMENTS = [
         "target_key": "entreprises_ca",
     },
 ]
-
-
-def _build_driver() -> webdriver.Chrome:
-    options = Options()
-    if settings.SELENIUM_HEADLESS:
-        options.add_argument("--headless=new")
-    options.add_argument(
-        f"--window-size={settings.SELENIUM_WINDOW_WIDTH},{settings.SELENIUM_WINDOW_HEIGHT}"
-    )
-    options.add_argument(f"--user-agent={settings.USER_AGENT}")
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
-    options.add_argument("--disable-gpu")
-    chromium_path = os.environ.get("CHROME_BIN", "/usr/bin/chromium")
-    if os.path.exists(chromium_path):
-        options.binary_location = chromium_path
-    return webdriver.Chrome(options=options)
 
 
 def _fetch_all_funds(segment: dict) -> list[dict]:
@@ -183,7 +164,7 @@ def _extract_fields(fund: dict, section: str) -> dict:
 
 
 def scrape_and_publish(rabbitmq: RabbitMQ) -> None:
-    driver = _build_driver()
+    driver = build_driver()
     try:
         total_published = 0
         for segment in _SEGMENTS:
